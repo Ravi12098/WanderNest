@@ -100,7 +100,9 @@ body {
 }
 
 .show-img {
-    height: 30vh;
+    height: 55vh;
+    object-fit: cover;
+    border-radius: 1rem;
 }
 
 .btns {
@@ -110,4 +112,31 @@ body {
 .show-card {
     padding-left: 0;
     padding-right: 0;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 1rem;
+}
+
+@media (max-width: 768px) {
+  #map {
+    height: 280px;
+  }
+
+  .show-img {
+    height: 30vh !important;
+  }
+
+  .review-card {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .navbar-collapse {
+    background-color: white;
+    padding: 1rem;
+    border-bottom: 1px solid #ddd;
+  }
 }

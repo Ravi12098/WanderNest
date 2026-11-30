@@ -9,22 +9,9 @@ const listingSchema = new Schema({
     },
     description: String,
     image: {
-      filename: {
-        type: String,
-        default: "listingimage",
+      url: String,
+      filename: String,
       },
-      url: {
-        type: String,
-        default: "https://images.unsplash.com/photo-1625505826533-5c80aca7d157?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
-      },
-      // type: String,
-      // default: 
-      //   "https://tse2.mm.bing.net/th/id/OIP.P-gYsqgJDg7RvTaaG1sIWwHaJ4?r=0&pid=Api&P=0&h=180",
-      // set: (v) => 
-      //   v === ""
-      //     ? "https://tse2.mm.bing.net/th/id/OIP.P-gYsqgJDg7RvTaaG1sIWwHaJ4?r=0&pid=Api&P=0&h=180" 
-      //     : v,
-    },
     price: Number,
     location: String,
     country: String,
@@ -37,6 +24,33 @@ const listingSchema = new Schema({
     owner: {
       type: Schema.Types.ObjectId,
       ref: "User",
+    },
+    geometry: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        required: true,
+      },  
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
+    },
+    category: {
+      type: String,
+      enum: [
+        "Trending",
+        "Rooms",
+        "Iconic Cities",
+        "Mountains",
+        "Castles",
+        "Amazing Pools",
+        "Camping",
+        "Farms",
+        "Arctic",
+        "Domes",
+        "Boats",
+      ],
     },
 });
 

@@ -7,6 +7,14 @@ const Listing = require("../models/listing.js");
 const { validateReview, isLoggedIn, isReviewAuthor } = require("../middleware.js");
 const reviwController = require("../controllers/reviews.js");
 
+const validateObjectId = (req, res, next) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    req.flash("error", "Invalid listing ID!");
+    return res.redirect("/listings");
+  }
+  next();
+};
+
 router.post(
   "/", 
   isLoggedIn,
