@@ -22,18 +22,19 @@ const userRouter = require("./routes/user.js");
 
 const dbUrl = process.env.ATLASDB_URL;
 
-main()
-  .then(() => {
-    console.log("connected to DB");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
-
-async function main() {
-    await mongoose.connect(dbUrl);
+if (dbUrl) {
+  mongoose.connect(dbUrl)
+    .then(() => {
+      console.log("connected to DB");
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+} else {
+  console.log("ATLASDB_URL is not configured");
 }
 
+app.set("trust proxy", 1);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({extended: true}));
@@ -41,33 +42,33 @@ app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
-const store = MongoStore.create({
-  mongoUrl: dbUrl,
-  crypto: {
-    secret: process.env.SECRET,
-  },
-  touchAfter: 24 * 3600,
-});
-
-store.on("error", (err) => {
-  console.log("ERROR in MONGO SESSION STORE", err);
-});
-
 const sessionOptions = {
-  store,
   secret: process.env.SECRET,
   resave: false,
-  saveUnintialized: true,
+  saveUninitialized: false,
   cookie: {
-    expires: Date.now() + 7 * 60 * 60 * 1000,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
   },
 };
 
-// app.get("/", (req, res) => {
-//     res.send("Hi, I am root");
-// });
+if (dbUrl && process.env.SECRET) {
+  const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+      secret: process.env.SECRET,
+    },
+    touchAfter: 24 * 3600,
+  });
+
+  store.on("error", (err) => {
+    console.log("ERROR in MONGO SESSION STORE", err);
+  });
+
+  sessionOptions.store = store;
+}
 
 app.use(session(sessionOptions));
 app.use(flash());
@@ -85,16 +86,6 @@ app.use((req, res, next) => {
   res.locals.currUser = req.user;
   next();
 });
-
-// app.get("/demouser", async (req, res) => {
-//   let fakeUser = new User({
-//     email: "ravi@gmail.com",
-//     username: "ravi",
-//   });
-
-//   let registeredUser = await User.register(fakeUser, "helloworld");
-//   res.send(registeredUser);
-// });
 
 app.get("/", (req, res) => {
   res.redirect("/listings");
@@ -115,6 +106,10 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT || 8080;
 
-app.listen(port, () => {
-    console.log(`server is listening to port ${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+      console.log(`server is listening to port ${port}`);
+  });
+}
+
+module.exports = app;

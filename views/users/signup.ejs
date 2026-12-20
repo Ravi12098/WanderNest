@@ -1,15 +1,19 @@
 <% layout("/layouts/boilerplate") %>
 <div class="row mt-3">
     <div class="col-12 col-md-8 offset-md-2">
-        <h1 class="col-6 offset-3">SingUp on WanderNest</h1>
+        <h1 class="col-6 offset-3">Sign Up on WanderNest</h1>
+        <div class="alert alert-warning" role="alert">
+            This is a student portfolio demo, not a real booking service. Please use a demo password that you do not use anywhere else.
+        </div>
         <form action="/signup" method="post" class="needs-validation" novalidate>
             <div class="mb-3">
             <label for="username" class="form-label">Username</label>
             <input
              name="username"
              id="username"
-             type="text" 
-             class="form-control" 
+             type="text"
+             class="form-control"
+             autocomplete="username"
              required/>
             <div class="valid-feedback">Looks good!</div>
         </div>
@@ -18,8 +22,9 @@
             <input
              name="email"
              id="email"
-             type="email" 
-             class="form-control" 
+             type="email"
+             class="form-control"
+             autocomplete="email"
              required/>
         </div>
         <div class="mb-3">
@@ -27,11 +32,12 @@
             <input
              name="password"
              id="password"
-             type="password" 
-             class="form-control" 
+             type="password"
+             class="form-control"
+             autocomplete="new-password"
              required/>
         </div>
-        <button class="btn btn-success">SingUp</button>
+        <button class="btn btn-success">Sign Up</button>
         </form>
     </div>
 </div>
