@@ -1,43 +1,12 @@
 <% layout("/layouts/boilerplate") %>
 <div class="row mt-3">
     <div class="col-12 col-md-8 offset-md-2">
-        <h1 class="col-6 offset-3">Sign Up on WanderNest</h1>
+        <h1 class="col-6 offset-3">Sign Up Disabled</h1>
         <div class="alert alert-warning" role="alert">
-            This is a student portfolio demo, not a real booking service. Please use a demo password that you do not use anywhere else.
+            <p><b>Ye student portfolio demo hai — asli booking website nahi hai.</b></p>
+            <p>Public sign up band hai, taaki koi apna asli password yahan na dale. Site try karne ke liye login page par diya gaya demo account use karo.</p>
+            <p class="mb-0">Demo account — Username: <b>demo</b> &nbsp; Password: <b>demo1234</b></p>
         </div>
-        <form action="/signup" method="post" class="needs-validation" novalidate>
-            <div class="mb-3">
-            <label for="username" class="form-label">Username</label>
-            <input
-             name="username"
-             id="username"
-             type="text"
-             class="form-control"
-             autocomplete="username"
-             required/>
-            <div class="valid-feedback">Looks good!</div>
-        </div>
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input
-             name="email"
-             id="email"
-             type="email"
-             class="form-control"
-             autocomplete="email"
-             required/>
-        </div>
-        <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input
-             name="password"
-             id="password"
-             type="password"
-             class="form-control"
-             autocomplete="new-password"
-             required/>
-        </div>
-        <button class="btn btn-success">Sign Up</button>
-        </form>
+        <a href="/login" class="btn btn-success">Go to Login</a>
     </div>
 </div>

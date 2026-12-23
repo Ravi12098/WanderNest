@@ -24,8 +24,22 @@ const dbUrl = process.env.ATLASDB_URL;
 
 if (dbUrl) {
   mongoose.connect(dbUrl)
-    .then(() => {
+    .then(async () => {
       console.log("connected to DB");
+      // Ensure the public demo account exists (idempotent, startup only).
+      // This never blocks or crashes the app if it fails.
+      try {
+        const existingDemo = await User.findOne({ username: "demo" });
+        if (!existingDemo) {
+          await User.register(
+            new User({ username: "demo", email: "demo@wandernest.local" }),
+            "demo1234"
+          );
+          console.log("demo account created");
+        }
+      } catch (demoErr) {
+        console.log("demo account check failed", demoErr.message);
+      }
     })
     .catch((err) => {
       console.log(err);

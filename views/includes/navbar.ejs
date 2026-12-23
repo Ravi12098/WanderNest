@@ -1,13 +1,13 @@
 <style>
     .search-btn {
-        background-color: #fe424d;
+        background-color: #0f766e;
         color: #fff;
         border-radius: 25px;
         padding: 0 1rem;
         white-space: nowrap;
     }
     .search-btn:hover {
-        background-color: #fe424d;
+        background-color: #0f766e;
         color: #fff;
     }
     .search-btn i {
@@ -42,7 +42,7 @@
 
 <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom sticky-top">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+        <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i> WanderNest <small class="text-muted">Portfolio Demo</small></a>
         
         <button 
             class="navbar-toggler" 
@@ -76,9 +76,8 @@
             </div>
 
             <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="/listings/new">WanderNest your home</a>
+                <a class="nav-link" href="/listings/new">Add a demo listing</a>
                 <% if(!currUser) { %>
-                    <a class="nav-link" href="/signup"><b>Sign up</b></a>
                     <a class="nav-link" href="/login"><b>Log in</b></a>
                 <% } %>
                 <% if(currUser) { %> 

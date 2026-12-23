@@ -4,24 +4,11 @@ module.exports.renderSignupForm = (req, res) => {
     res.render("users/signup.ejs");
 };
 
-module.exports.signup = async (req, res, next) => {
-    try {
-        let {username, email, password} = req.body;
-        const newUser = new User({email, username});
-        const registeredUser = await User.register(newUser, password);
-        console.log(registeredUser);
-        req.login(registeredUser, (err) => {
-            if(err) {
-                return next(err);
-            }
-            req.flash("success", "welcome to WanderNest");
-            res.redirect("/listings");
-        });
-    } catch (e) {
-        console.log("Catch block error:", e)
-        req.flash("error", e.message);
-        res.redirect("/signup");
-    }
+module.exports.signup = async (req, res) => {
+    // Public signup is disabled for this student portfolio demo.
+    // Existing users and the demo account can still log in.
+    req.flash("error", "Sign up is disabled on this portfolio demo. Please log in with the demo account shown on the login page.");
+    res.redirect("/login");
 };
 
 module.exports.renderLoginForm = (req, res) => {
