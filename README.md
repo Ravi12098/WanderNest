@@ -2,6 +2,14 @@
 
 WanderNest is a travel-listing web application where users can browse stays, create listings, upload images, and leave reviews. It is built as a server-rendered full-stack project with authentication, authorization, validation, maps, and MongoDB-backed data.
 
+## Live Demo
+
+**Try it here:** https://wandernest-portfolio-demo.onrender.com/listings
+
+- **Demo login:** username `demo`, password `demo1234`
+- This is a student portfolio demo — not a real booking website. Please do not enter a real password.
+- The demo runs on free hosting, so the first load may take around 50 seconds to wake up.
+
 ## Features
 
 - Browse travel listings by category
